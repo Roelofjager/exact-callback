@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sShhJryqLB/41X8nq2gjOSmZGHGdpnP9Mh8/h2ewm2c='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Doorsturen naar het dashboard</title>
+  <style>body { font-family: system-ui, sans-serif; margin: 3rem; color: #1f2933; }</style>
+</head>
+<body>
+  <h1>Doorsturen naar het dashboard...</h1>
+  <p id="status">Draait het dashboard niet? Start het met <code>uv run jovi-liquiditeit</code> en log opnieuw in.</p>
+  <script>(function () {
+  // Stuur de inlogcode van Exact door naar het dashboard op deze pc.
+  // Het doeladres staat vast: deze pagina kan nergens anders heen sturen.
+  var DOEL = "http://localhost:8000/exact/callback";
+  var query = window.location.search;
+  // Haal de code meteen uit de adresbalk en de browsergeschiedenis.
+  window.history.replaceState(null, "", window.location.pathname);
+  if (query.indexOf("code=") !== -1 || query.indexOf("error=") !== -1) {
+    window.location.replace(DOEL + query);
+  } else {
+    document.getElementById("status").textContent =
+      "Geen inlogcode ontvangen. Start het inloggen opnieuw vanuit het dashboard.";
+  }
+})();
+</script>
+</body>
+</html>
